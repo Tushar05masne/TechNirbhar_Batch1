@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
+import utilities.CommonUtil;
+
 public class products_page {
 	private WebDriver driver;
 	
@@ -31,9 +33,11 @@ public class products_page {
 	public void select_product() {
 	String text_of_Product = product_backpack.getText();
 	System.out.println("Item name: " + text_of_Product);
-	
+    CommonUtil.logWithScreenshot(driver, "Adding product and checking out");
+
 	}
     public void add_to_cart() {
+	    CommonUtil.logWithScreenshot(driver, "Addproduct_Validateproduct completed successfully");
     	Add_to_cart.click();
     }	
     public void select_checkout() {
