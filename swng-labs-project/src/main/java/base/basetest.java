@@ -19,26 +19,26 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 public class basetest {
 
     protected WebDriver driver;
-    public static ExtentReports extent;
-    public static ExtentTest test;
+//    public static ExtentReports extent;
+//    public static ExtentTest test;
 
-    @BeforeSuite
-    public void setupExtentReport() {
-        try {
-            String reportDir = "test-output/reports";
-            FileUtils.forceMkdir(new File(reportDir));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        ExtentSparkReporter sparkReporter = new ExtentSparkReporter(
-                System.getProperty("user.dir") + "/test-output/reports/extent.html");
-        extent = new ExtentReports();
-        extent.attachReporter(sparkReporter);
-
-        extent.setSystemInfo("Tester", "Tushar");
-        extent.setSystemInfo("Environment", "QA");
-    }
+ //   @BeforeSuite
+//    public void setupExtentReport() {      //moved with listener
+//        try {
+//            String reportDir = "test-output/reports";
+//            FileUtils.forceMkdir(new File(reportDir));
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//
+//        ExtentSparkReporter sparkReporter = new ExtentSparkReporter(
+//                System.getProperty("user.dir") + "/test-output/reports/extent.html");
+//        extent = new ExtentReports();
+//        extent.attachReporter(sparkReporter);
+//
+//        extent.setSystemInfo("Tester", "Tushar");
+//        extent.setSystemInfo("Environment", "QA");
+//    }
 
     @BeforeClass
     public void setupDriver() {
@@ -65,10 +65,10 @@ public class basetest {
         }
     }
 
-    @AfterSuite
-    public void closeReport() {
-        if (extent != null) {
-            extent.flush();
-        }
-    }
+//    @AfterSuite
+//    public void closeReport() {
+//        if (extent != null) {
+//            extent.flush();
+//        }
+//    }
 }
