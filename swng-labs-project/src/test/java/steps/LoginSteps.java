@@ -21,14 +21,16 @@ public class LoginSteps {
 
 	}
 
-	public void loginWithCredentials() {
+	public void loginWithCredentials(WebDriver driver) {
 		loginPage.enter_username(creds.get("Username"));
 		loginPage.enter_password(creds.get("Password"));
+		CommonUtil.logWithScreenshot(driver, "Logging in with credentials");
 		loginPage.click_login();
 	}
 
 	public void ValidateURL(WebDriver driver) {
 
+	    CommonUtil.logWithScreenshot(driver, "Validating URL after login");
 		Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"),
 				"Login failed or inventory page not loaded!");
 

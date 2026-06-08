@@ -14,7 +14,7 @@ public class loginTest extends basetest {
 		ProductPageSteps product = new ProductPageSteps(driver, "positiveLoginTest");
 
 
-		login.loginWithCredentials();
+		login.loginWithCredentials(driver);
 		login.ValidateURL(driver);
 		product.SwagLab_ProductPageLogogetText_validate();
   }
