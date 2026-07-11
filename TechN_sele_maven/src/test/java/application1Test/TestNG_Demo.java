@@ -1,86 +1,55 @@
 package application1Test;
 
-import java.time.Duration;
-
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.annotations.Test;
 import org.testng.Reporter;
-public class TestNG_Demo {
-  @Test
-  public void TC1() {
-	  
-	// Initialize driver
-      WebDriver driver = new ChromeDriver();
+import org.testng.annotations.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-      // Open URL
-      driver.get("https://testautomationpractice.blogspot.com/");
+import base.BaseTest;
+import pages.HomePage;
 
-      // Maximize window
-      driver.manage().window().maximize();
+public class TestNG_Demo extends BaseTest {
 
-      // Explicit wait example
-      WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-      wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("Wikipedia1_wikipedia-search-input")));
-      
-      
-      
-      	WebElement testAutomation_Home_Name = driver.findElement(By.id("name"));
+    private static final Logger logger = LoggerFactory.getLogger(TestNG_Demo.class);
 
-		// clear()
+    @Test
+    public void TC1_EnterNameField() {
+        logger.info("Starting TC1_EnterNameField");
+        HomePage homePage = new HomePage(driver);
+        homePage.waitForPageLoad();
+        
+        homePage.enterName("Monika");
+        String enteredName = homePage.getNameFieldValue();
+        logger.info("Entered name: {}", enteredName);
+        Reporter.log("Name field populated with: " + enteredName, true);
+    }
 
+    @Test
+    public void TC2_TestMessage() {
+        logger.info("Starting TC2_TestMessage");
+        System.out.println("Hello this is TC 2 and it passes");
+        Reporter.log("TC2 executed successfully", true);
+    }
 
-		testAutomation_Home_Name.clear();
+    @Test
+    public void TC3_AnotherTest() {
+        logger.info("Starting TC3_AnotherTest");
+        System.out.println("Hello this is TC 3 - passes");
+        Reporter.log("TC3 completed", true);
+    }
 
-		// sendKeys()
+    @Test
+    public void m1() {
+        logger.info("Starting m1 test");
+        System.out.println("Hi this is m1 method");
+        Reporter.log("m1 method executed", true);
+    }
 
-		testAutomation_Home_Name.sendKeys("Monika");
-		System.out.println("Name Entered");
-
-      // Perform actions...
-      
-      // Close browser
-      //driver.quit();
-  }
-  
-  @Test
-  public void TC2() {
-	  
-	  System.out.println("Hello this is TC 3 and its pass");
-	  
-	  Reporter.log("hi Good morning",true);
-	  
-  }
-  
-  
-  @Test
-  public void TC3() {
-	  
-	  System.out.println("Hello this is TC 4-----pass");
-
-	  
-  }
-  
-  @Test
-  public void m1() {
-	  System.out.println("Hi this is m1 method");
-	  
-	  Reporter.log("Hi this is m1 method",true);
-	  
-  }
-  @Test
-  public void m2() {
-	  
-	  System.out.println("Hello this is m2 and its pass");
-	  
-	  Reporter.log("Hello this is m2 and its pass",true);
-	  
-  }
-  
-  
+    @Test
+    public void m2() {
+        logger.info("Starting m2 test");
+        System.out.println("Hello this is m2 and it passes");
+        Reporter.log("m2 method executed", true);
+    }
 }
+
