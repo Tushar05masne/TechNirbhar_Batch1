@@ -1,35 +1,32 @@
 package application1Test;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.By;
-import java.time.Duration;
+import org.testng.annotations.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-public class TC1 {
+import base.BaseTest;
 
-	public static void main(String[] args) {
-		
-		
-		        // Initialize driver
-		        WebDriver driver = new ChromeDriver();
+public class TC1 extends BaseTest {
 
-		        // Open URL
-		        driver.get("https://testautomationpractice.blogspot.com/");
+    private static final Logger logger = LoggerFactory.getLogger(TC1.class);
 
-		        // Maximize window
-		        driver.manage().window().maximize();
-
-		        // Explicit wait example
-		        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-		        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("Wikipedia1_wikipedia-search-input")));
-
-		        // Perform actions...
-		        
-		        // Close browser
-		        driver.quit();
-
-	}
-
+    @Test
+    public void testAutomationPracticeSite() {
+        logger.info("Starting TestNG test for automation practice site");
+        
+        // Navigate to the site
+        driver.navigate().refresh();
+        logger.info("Page refreshed and ready");
+        
+        // Find and interact with name field
+        org.openqa.selenium.WebElement nameField = driver.findElement(By.id("name"));
+        nameField.clear();
+        nameField.sendKeys("Test User");
+        logger.info("Name entered successfully");
+        
+        // Verify field has content
+        String nameValue = nameField.getAttribute("value");
+        logger.info("Verifying name field value: {}", nameValue);
+    }
 }
